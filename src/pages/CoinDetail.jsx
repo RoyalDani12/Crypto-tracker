@@ -4,6 +4,7 @@ const CoinDetail = () => {
   return (
     <div>
        <p>this is the coinDetail  page</p>
+       <p>check out how things work</p>
     </div>
   )
 }
