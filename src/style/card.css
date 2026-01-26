@@ -1,0 +1,49 @@
+/* Card container */
+.crypto-card {
+  padding: 20px;
+  border: 2px solid rgb(73, 203, 239);
+  margin: 20px;
+  border-radius: 12px;
+  background: #0b1220;
+  color: white;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.crypto-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(73, 203, 239, 0.3);
+}
+
+/* Header info */
+.crypto-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Coin image */
+.crypto-card img {
+  width: 50px;
+  height: 50px;
+}
+
+/* Coin symbol */
+.symbole {
+  text-transform: uppercase;
+  font-size: 14px;
+  color: #9ca3af;
+  margin: 2px 0;
+}
+
+/* 🔥 RANK BADGE (IMPORTANT PART) */
+.crypto-card .rank {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #0b1220;
+  background: linear-gradient(135deg, #67e1ec, #3bbcd6);
+  border-radius: 999px; /* pill shape */
+  width: fit-content;
+}

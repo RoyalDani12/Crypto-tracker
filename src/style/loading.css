@@ -1,0 +1,35 @@
+/* Loading container */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh; /* center in viewport */
+  color: #67e1ec;
+  font-family: Arial, sans-serif;
+  gap: 20px;
+}
+
+/* Spinner circle */
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid rgba(103, 225, 236, 0.2);
+  border-top-color: rgb(103, 225, 236);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Spin animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Loading text */
+.loading p {
+  font-size: 16px;
+  font-weight: bold;
+  color: #67e1ec;
+}
