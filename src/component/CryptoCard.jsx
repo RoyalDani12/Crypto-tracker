@@ -1,6 +1,7 @@
 import React from 'react'
 import '../style/card.css'
 import { formatPrice } from '../utils/formatter'
+import { formatMarketcap } from '../utils/formatter'
 
 const CryptoCard = ({ crypto }) => {
   return (
@@ -41,13 +42,23 @@ const CryptoCard = ({ crypto }) => {
           <span className={`text-sm font-bold px-3 py-1 rounded-full ${
             crypto.price_change_percentage_24h >= 0 
             ? "bg-green-100 text-green-500" 
-            : "bg-rose-500 text-white"
+            : "bg-rose-100 text-rose-700"
           }`}>
             {crypto.price_change_percentage_24h >= 0 ? '+' : '-'}
             {Math.abs(crypto.price_change_percentage_24h).toFixed(2)}%
           </span>
         </div>
       </div>
+       <div className='crypto-stats'>
+        <div className='stat m-5 flex justify-between' >
+          <span className=' text-slate-500 text-sm font-medium '>Market cap : </span>
+          <span className=' bg-green-100 p-2 rounded-3xl  text-green-500'>${formatMarketcap(crypto.market_cap)}</span>
+        </div>
+        <div className='m-5 flex justify-between'>
+          <span className=' text-slate-500 text-sm font-medium '>Volume  : </span>
+          <span className=' bg-green-100 p-2 rounded-3xl text-green-500'>${formatMarketcap(crypto.total_volume)}</span>
+        </div>
+      </div> 
     </div>
   )
 }
