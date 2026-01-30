@@ -108,7 +108,7 @@ const CoinDetail = () => {
             <h3 className="font-black uppercase text-[10px] tracking-[0.4em] text-slate-400">Market Performance (7D)</h3>
           </div>
           
-          <div className='h-[400px] w-full'>
+          <div className='h-100 w-full'>
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={chartData}>
                 <defs>
@@ -138,7 +138,7 @@ const CoinDetail = () => {
             { label: 'Circulating Supply', value: coinData.market_data.circulating_supply?.toLocaleString() },
             { label: 'Total Supply', value: coinData.market_data.total_supply?.toLocaleString() }
           ].map((stat, idx) => (
-            <div key={idx} className='bg-white border border-sky-300 p-6 rounded-[2rem] hover:shadow-lg hover:shadow-slate-200/50 transition-all'>
+            <div key={idx} className='bg-white border border-sky-300 p-6 rounded-4xl hover:shadow-lg hover:shadow-slate-200/50 transition-all'>
               <span className='block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2'>{stat.label}</span>
               <span className='text-xl font-black text-slate-900 tracking-tight'>
                 {stat.value || "N/A"}
