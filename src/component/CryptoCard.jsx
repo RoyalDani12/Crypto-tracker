@@ -1,100 +1,66 @@
 import React from 'react'
-import '../style/card.css'
-import { formatPrice } from '../utils/formatter'
-import { formatMarketcap } from '../utils/formatter'
+import { formatPrice, formatMarketcap } from '../utils/formatter'
+import { Link } from 'react-router-dom'
 
 const CryptoCard = ({ crypto, viewMode }) => {
   const isGrid = viewMode === "Grid";
 
   return (
-    <div className="group">
+    <Link to={`/coin/${crypto.id}`} className="block group decoration-0">
       <div className={`
-        bg-white dark:bg-slate-900 transition-all duration-300 ease-in-out
-        border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-xl hover:-translate-y-1
-        ${isGrid 
-          ? "rounded-3xl p-6 flex flex-col h-full" 
-          : "rounded-2xl p-4 flex flex-row items-center justify-between gap-6"
-        }
+        bg-white transition-all duration-500 ease-out border border-slate-100
+        hover:border-blue-200 hover:shadow-[0_20px_50px_rgba(0,0,0,0.05)] hover:-translate-y-2
+        ${isGrid ? "rounded-[2.5rem] p-8 flex flex-col h-full" : "rounded-3xl p-5 flex flex-row items-center justify-between gap-6"}
       `}>
-        {/* Header Section */}
-        <div className={`crypto-header ${isGrid ? "mb-6" : "flex-shrink-0 w-48"}`}>
-          <div className='crypto-info flex items-center gap-4'>
-            <img 
-              src={crypto.image} 
-              alt={crypto.name} 
-              className={`${isGrid ? "w-14 h-14" : "w-10 h-10"} rounded-full shadow-sm group-hover:scale-110 transition-transform`}
-            />
-            <div className="overflow-hidden text-left">
-              <h3 className="font-black text-slate-800 dark:text-slate-100 truncate text-lg leading-tight">
-                {crypto.name}
-              </h3>
-              <div className="flex items-center gap-2 mt-1">
-                <p className='symbole text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-tighter'>
-                  {crypto.symbol.toUpperCase()}
-                </p>
-                <span className='rank bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[10px] px-2 py-0.5 rounded-md font-bold'>
-                  #{crypto.market_cap_rank}
-                </span>
-              </div>
+        {/* Identity Section */}
+        <div className={`flex items-center gap-5 ${isGrid ? "mb-8" : "w-1/4"}`}>
+          <div className="relative">
+            <div className="absolute inset-0 bg-blue-100 blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <img src={crypto.image} alt={crypto.name} className={`relative ${isGrid ? "w-16 h-16" : "w-12 h-12"} rounded-2xl group-hover:scale-110 transition-transform duration-500`} />
+          </div>
+          <div className="overflow-hidden">
+            <h3 className="font-black text-slate-900 truncate text-xl tracking-tighter leading-none">{crypto.name}</h3>
+            <div className="flex items-center gap-2 mt-2">
+              <span className='text-[10px] font-black text-blue-600 uppercase tracking-widest'>{crypto.symbol}</span>
+              <span className='bg-slate-50 text-slate-400 text-[9px] px-2 py-0.5 rounded-lg font-bold'>#{crypto.market_cap_rank}</span>
             </div>
           </div>
         </div>
 
-        {/* Price Section */}
-        <div className={`
-          crypto-price border-slate-100 dark:border-slate-800
-          ${isGrid ? "border-t pt-6 flex flex-col space-y-4" : "flex-1 flex flex-row items-center justify-between px-4"}
-        `}>
-          <div className={!isGrid ? "min-w-[120px]" : ""}>
-            <p className={`price font-black text-slate-900 dark:text-white tracking-tight ${isGrid ? "text-3xl" : "text-xl"}`}>
-              {formatPrice(crypto.current_price)}
-            </p>
-          </div>
+        {/* Pricing Section */}
+        <div className={`flex flex-col ${isGrid ? "mb-8" : "w-1/4 items-end"}`}>
+          <p className="text-[10px] font-black text-slate-300 uppercase tracking-widest mb-1">Current Price</p>
+          <p className={`font-black text-slate-900 tracking-tighter ${isGrid ? "text-3xl" : "text-xl"}`}>
+            {formatPrice(crypto.current_price)}
+          </p>
+        </div>
 
-          <div className={`flex ${isGrid ? "flex-col space-y-3" : "flex-row gap-4"}`}>
-            <div className="flex items-center justify-between gap-3">
-              {isGrid && <p className='text-slate-400 dark:text-slate-500 text-xs font-bold uppercase tracking-widest'>1h Change</p>}
-              <span className={`text-xs font-black px-3 py-1.5 rounded-xl ${
-                crypto.price_change_percentage_1h_in_currency >= 0 
-                ? "bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400" 
-                : "bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-400"
-              }`}>
-                {crypto.price_change_percentage_1h_in_currency >= 0 ? '▲' : '▼'}
-                {formatPrice(Math.abs(crypto.price_change_percentage_1h_in_currency))}
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between gap-3">
-              {isGrid && <p className='text-slate-400 dark:text-slate-500 text-xs font-bold uppercase tracking-widest'>24h Change</p>}
-              <span className={`text-xs font-black px-3 py-1.5 rounded-xl ${
-                crypto.price_change_percentage_24h >= 0 
-                ? "bg-green-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400" 
-                : "bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-400"
-              }`}>
-                {crypto.price_change_percentage_24h >= 0 ? '+' : ''}
-                {crypto.price_change_percentage_24h.toFixed(2)}%
-              </span>
-            </div>
+        {/* Change Section */}
+        <div className={`flex gap-3 ${isGrid ? "mb-8" : "w-1/4 justify-center"}`}>
+          <div className={`flex items-center px-4 py-2 rounded-2xl font-black text-xs ${
+            crypto.price_change_percentage_24h >= 0 ? "bg-emerald-50 text-emerald-600" : "bg-rose-50 text-rose-600"
+          }`}>
+            {crypto.price_change_percentage_24h >= 0 ? '▲' : '▼'} {Math.abs(crypto.price_change_percentage_24h).toFixed(2)}%
           </div>
         </div>
 
-        {/* Stats Section */}
-        <div className={`
-          crypto-stats 
-          ${isGrid ? "mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 space-y-3" : "hidden lg:flex flex-row items-center gap-8 border-l border-slate-100 dark:border-slate-800 pl-8"}
-        `}>
-          <div className='stat flex items-center justify-between gap-4'>
-            <span className='text-slate-400 dark:text-slate-500 text-[10px] font-black uppercase tracking-widest'>Market Cap</span>
-            <span className='text-slate-700 dark:text-slate-300 font-extrabold text-sm'>${formatMarketcap(crypto.market_cap)}</span>
+        {/* Market Cap (Hidden on small list view) */}
+        {!isGrid && (
+          <div className="hidden lg:flex flex-col items-end w-1/4">
+            <p className="text-[10px] font-black text-slate-300 uppercase tracking-widest mb-1">Market Cap</p>
+            <p className="font-black text-slate-700 text-sm">${formatMarketcap(crypto.market_cap)}</p>
           </div>
-          <div className='flex items-center justify-between gap-4'>
-            <span className='text-slate-400 dark:text-slate-500 text-[10px] font-black uppercase tracking-widest'>Volume</span>
-            <span className='text-slate-700 dark:text-slate-300 font-extrabold text-sm'>${formatMarketcap(crypto.total_volume)}</span>
+        )}
+
+        {isGrid && (
+          <div className="mt-auto pt-6 border-t border-slate-50 flex justify-between items-center">
+            <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest">Market Cap</span>
+            <span className="text-sm font-black text-slate-900">${formatMarketcap(crypto.market_cap)}</span>
           </div>
-        </div> 
+        )}
       </div>
-    </div>
+    </Link>
   )
 }
 
-export default CryptoCard
+export default CryptoCard;

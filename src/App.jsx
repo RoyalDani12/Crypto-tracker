@@ -7,8 +7,10 @@ const App = () => {
   return (
     <BrowserRouter>
       <Routes>
-         <Route path='/' element={<Home/>}/>
-         <Route path='/coin/:id' element={<CoinDetail/>}/>
+         <Route path='/' element={<Home/>
+           }/>
+         <Route path='/coin/:id' element={<CoinDetail/>}
+         />
       </Routes>
     </BrowserRouter>
   )
