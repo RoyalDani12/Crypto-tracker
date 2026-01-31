@@ -68,17 +68,20 @@ const CoinDetail = () => {
 
   return (
     <div className='min-h-screen bg-white text-slate-900 font-sans selection:bg-blue-100'>
-      <header className='bg-white/80 backdrop-blur-2xl sticky top-0 z-50 border-b border-slate-100'>
-        <div className='max-w-7xl mx-auto px-6 py-6 flex justify-between items-center'>
-          <div className='flex items-center gap-3 cursor-pointer' onClick={() => navigate("/")}>
-            <div className='w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white text-xl shadow-lg shadow-blue-500/20'>✈️</div>
-            <h1 className="text-2xl font-black tracking-tighter">CryptoTracker</h1>
+     <header className='sticky top-0 z-50 bg-[#0f172a] shadow-xl shadow-blue-900/10'>
+        <div className='max-w-7xl mx-auto px-6 py-6 flex flex-col lg:flex-row justify-between items-center gap-8'>
+          <div className='logo-section text-left w-full lg:w-auto'>
+            <h1 className="text-2xl font-black tracking-tighter text-white flex items-center gap-2">
+              <span className="bg-blue-600 p-1.5 rounded-xl text-lg">✈️</span>
+              CryptoTracker
+            </h1>
           </div>
+
           <button
             onClick={() => navigate("/")}
-            className="group flex items-center gap-2 font-black text-[10px] uppercase tracking-[0.2em] text-slate-400 hover:text-blue-600 transition-all"
+            className="group flex items-center gap-2 font-black text-[12px] bg-blue-500 p-2 uppercase tracking-[0.2em] text-black hover:text-white transition-all"
           >
-            <span className="group-hover:-translate-x-1 transition-transform">←</span> Back to Market
+            <span className="group-hover:-translate-x-1 transition-transform text-2xl">←</span> Back to Market
           </button>
         </div>
       </header>
